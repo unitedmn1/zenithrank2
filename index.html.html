@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grim Haven - Minecraft Rank Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #f3e8ff, #d8b4fe, #c4b5fd);
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .rank-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+    .rank-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 12px 24px rgba(167, 139, 250, 0.4);
+    }
+    .nav-button, .buy-button, .discord-button {
+      transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .nav-button:hover, .buy-button:hover, .discord-button:hover {
+      background-color: #7c3aed;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.5);
+    }
+    .glow {
+      animation: glow 2s ease-in-out infinite;
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 12px rgba(167, 139, 250, 0.5); }
+      50% { box-shadow: 0 0 24px rgba(167, 139, 250, 0.8); }
+    }
+    .bg-particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      background: rgba(167, 139, 250, 0.3);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="flex flex-col items-center justify-center p-6">
+  <div class="bg-particles" id="particles"></div>
+  
+  <header class="text-center mb-12 relative z-10">
+    <nav class="flex justify-center space-x-4 mb-6">
+      <a href="#ranks" class="nav-button bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700">Ranks</a>
+      <a href="https://discord.gg/bfVYmtc6" target="_blank" class="nav-button bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Discord</a>
+    </nav>
+    <h1 class="text-6xl font-bold text-purple-900 animate__animated animate__fadeInDown">Grim Haven</h1>
+    <p class="text-xl text-purple-700 mt-3 animate__animated animate__fadeIn">Unlock Epic Ranks & Perks for Your Minecraft Adventure!</p>
+  </header>
+
+  <main id="ranks" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto relative z-10">
+    <div class="rank-card rounded-xl p-6 text-center glow">
+      <h2 class="text-2xl font-bold text-purple-800">VIP</h2>
+      <p class="text-purple-600 text-lg font-semibold">$50</p>
+      <p class="text-gray-600 mt-2">Exclusive chat tag, basic perks.</p>
+      <a href="https://discord.gg/bfVYmtc6" target="_blank" class="buy-button mt-4 inline-block bg-purple-500 text-white px-5 py-2 rounded-lg hover:bg-purple-600">Buy Now</a>
+    </div>
+    <div class="rank-card rounded-xl p-6 text-center glow">
+      <h2 class="text-2xl font-bold text-purple-800">VIP++</h2>
+      <p class="text-purple-600 text-lg font-semibold">$90</p>
+      <p class="text-gray-600 mt-2">Custom join message, enhanced perks.</p>
+      <a href="https://discord.gg/bfVYmtc6" target="_blank" class="buy-button mt-4 inline-block bg-purple-500 text-white px-5 py-2 rounded-lg hover:bg-purple-600">Buy Now</a>
+    </div>
+    <div class="rank-card rounded-xl p-6 text-center glow">
+      <h2 class="text-2xl font-bold text-purple-800">MVP</h2>
+      <p class="text-purple-600 text-lg font-semibold">$100</p>
+      <p class="text-gray-600 mt-2">Special kits, priority support.</p>
+      <a href="https://discord.gg/bfVYmtc6" target="_blank" class="buy-button mt-4 inline-block bg-purple-500 text-white px-5 py-2 rounded-lg hover:bg-purple-600">Buy Now</a>
+    </div>
+    <div class="rank-card rounded-xl p-6 text-center glow">
+      <h2 class="text-2xl font-bold text-purple-800">MVP++</h2>
+      <p class="text-purple-600 text-lg font-semibold">$150</p>
+      <p class="text-gray-600 mt-2">Exclusive cosmetics, VIP lounge.</p>
+      <a href="https://discord.gg/bfVYmtc6" target="_blank" class="buy-button mt-4 inline-block bg-purple-500 text-white px-5 py-2 rounded-lg hover:bg-purple-600">Buy Now</a>
+    </div>
+    <div class="rank-card rounded-xl p-6 text-center glow">
+      <h2 class="text-2xl font-bold text-purple-800">Pro</h2>
+      <p class="text-purple-600 text-lg font-semibold">$200</p>
+      <p class="text-gray-600 mt-2">Advanced kits, custom prefixes.</p>
+      <a href="https://discord.gg/bfVYmtc6" target="_blank" class="buy-button mt-4 inline-block bg-purple-500 text-white px-5 py-2 rounded-lg hover:bg-purple-600">Buy Now</a>
+    </div>
+    <div class="rank-card rounded-xl p-6 text-center glow">
+      <h2 class="text-2xl font-bold text-purple-800">Pro++</h2>
+      <p class="text-purple-600 text-lg font-semibold">$250</p>
+      <p class="text-gray-600 mt-2">Elite perks, special events access.</p>
+      <a href="https://discord.gg/bfVYmtc6" target="_blank" class="buy-button mt-4 inline-block bg-purple-500 text-white px-5 py-2 rounded-lg hover:bg-purple-600">Buy Now</a>
+    </div>
+    <div class="rank-card rounded-xl p-6 text-center glow">
+      <h2 class="text-2xl font-bold text-purple-800">Warfare</h2>
+      <p class="text-purple-600 text-lg font-semibold">$300</p>
+      <p class="text-gray-600 mt-2">Combat boosts, exclusive skins.</p>
+      <a href="https://discord.gg/bfVYmtc6" target="_blank" class="buy-button mt-4 inline-block bg-purple-500 text-white px-5 py-2 rounded-lg hover:bg-purple-600">Buy Now</a>
+    </div>
+    <div class="rank-card rounded-xl p-6 text-center glow">
+      <h2 class="text-2xl font-bold text-purple-800">Grim</h2>
+      <p class="text-purple-600 text-lg font-semibold">$350</p>
+      <p class="text-gray-600 mt-2">Premium kits, rare collectibles.</p>
+      <a href="https://discord.gg/bfVYmtc6" target="_blank" class="buy-button mt-4 inline-block bg-purple-500 text-white px-5 py-2 rounded-lg hover:bg-purple-600">Buy Now</a>
+    </div>
+    <div class="rank-card rounded-xl p-6 text-center glow">
+      <h2 class="text-2xl font-bold text-purple-800">Grim++</h2>
+      <p class="text-purple-600 text-lg font-semibold">$400</p>
+      <p class="text-gray-600 mt-2">Top-tier perks, custom commands.</p>
+      <a href="https://discord.gg/bfVYmtc6" target="_blank" class="buy-button mt-4 inline-block bg-purple-500 text-white px-5 py-2 rounded-lg hover:bg-purple-600">Buy Now</a>
+    </div>
+    <div class="rank-card rounded-xl p-6 text-center glow">
+      <h2 class="text-2xl font-bold text-purple-800">Custom Rank</h2>
+      <p class="text-purple-600 text-lg font-semibold">$499</p>
+      <p class="text-gray-600 mt-2">Personalized rank, unique features.</p>
+      <a href="https://discord.gg/bfVYmtc6" target="_blank" class="buy-button mt-4 inline-block bg-purple-500 text-white px-5 py-2 rounded-lg hover:bg-purple-600">Buy Now</a>
+    </div>
+  </main>
+
+  <footer class="mt-12 text-center relative z-10">
+    <a href="https://discord.gg/bfVYmtc6" target="_blank" class="discord-button inline-flex items-center bg-indigo-600 text-white px-6 py-3 rounded-lg">
+      <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0c-.164-.386-.398-.875-.608-1.25a.074.074 0 0 0-.078-.037 19.736 19.736 0 0 0-4.885 1.515.07.07 0 0 0-.032.027C.533 9.045-.319 13.579.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.105 13.107 13.107 0 0 1-1.872-.878.075.075 0 0 0-.019-.088c.127-.095.248-.195.373-.294a.072.072 0 0 0 .027-.026c1.827-1.677 3.486-2.832 6.564-2.832 3.078 0 4.737 1.155 6.564 2.832a.07.07 0 0 0 .027.026c.125.099.246.198.373.294a.074.074 0 0 0-.019.088c-.61.31-1.246.608-1.872.878a.077.077 0 0 0-.041.105c.352.698.764 1.364 1.226 1.994a.076.076 0 0 0 .084.028 19.896 19.896 0 0 0 5.993-3.03.082.082 0 0 0 .031-.057c.5-5.177-.838-9.673-3.548-13.687a.07.07 0 0 0-.032-.027zM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.096 2.157 2.418 0 1.333-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.176 1.096 2.157 2.418 0 1.333-.946 2.419-2.157 2.419z"/>
+      </svg>
+      Join Our Discord
+    </a>
+  </footer>
+
+  <script>
+    // GSAP Animations
+    gsap.from("header", {
+      opacity: 0,
+      y: -60,
+      duration: 1.2,
+      ease: "power3.out"
+    });
+    gsap.from(".rank-card", {
+      opacity: 0,
+      y: 60,
+      stagger: 0.15,
+      duration: 1,
+      ease: "power3.out",
+      delay: 0.3
+    });
+    gsap.from(".discord-button", {
+      opacity: 0,
+      scale: 0.7,
+      duration: 1.2,
+      delay: 1,
+      ease: "elastic.out(1, 0.5)"
+    });
+    gsap.from(".nav-button", {
+      opacity: 0,
+      x: -30,
+      stagger: 0.2,
+      duration: 0.8,
+      ease: "power2.out"
+    });
+
+    // Particle Background Animation
+    const particleContainer = document.getElementById('particles');
+    function createParticle() {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      particle.style.width = `${Math.random() * 10 + 5}px`;
+      particle.style.height = particle.style.width;
+      particle.style.left = `${Math.random() * 100}vw`;
+      particle.style.top = `${Math.random() * 100}vh`;
+      particleContainer.appendChild(particle);
+
+      gsap.to(particle, {
+        x: Math.random() * 200 - 100,
+        y: Math.random() * 200 - 100,
+        opacity: 0,
+        duration: Math.random() * 5 + 5,
+        ease: "power1.inOut",
+        onComplete: () => {
+          particle.remove();
+          createParticle();
+        }
+      });
+    }
+
+    for (let i = 0; i < 20; i++) {
+      createParticle();
+    }
+  </script>
+</body>
+</html>
